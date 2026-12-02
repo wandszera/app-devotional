@@ -4,7 +4,7 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: (nenhuma)
+- Em andamento: C01-L15 (iniciada 2026-12-02 12:52 UTC)
 - Última execução: 2026-11-30 (UTC) — C01-L14 concluída: `docs/reflexoes-rascunho-quaresma-lote14.md` com 7 rascunhos (01/03 a 07/03; 07/03 é o 4º Domingo da Quaresma, Ano B), mesmo formato dos lotes anteriores. A Quaresma segue o formato do Tempo Comum, sem regra de jejum ou abstinência (decisão padrão, o Wanderson pode mudar). Só `.md`; nenhum código, CSV ou catálogo mudou. A conferência na Liturgia Diária CNBB continua pendente, porque o site carrega o conteúdo por JavaScript.
  - Testes: não rodados nesta etapa (só `.md` novo; mesmo critério das etapas C01 anteriores). Última validação de código: T04d (`flutter analyze` sem issues; `flutter test` 71 passou). Backend não tocado.
 
