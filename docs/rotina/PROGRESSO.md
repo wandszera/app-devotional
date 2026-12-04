@@ -4,7 +4,7 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: (nenhuma)
+- Em andamento: S01 — Assinatura do AAB (iniciada 2026-12-04 12:52 UTC)
 - Última execução: 2026-12-03 (UTC) — C01-L16 concluída: `docs/reflexoes-rascunho-quaresma-lote16.md` com 6 rascunhos (15/03 a 20/03). O 21/03 (Domingo de Ramos) ficou pendente, porque a confirmação de tom da Semana Santa não está registrada. Só `.md` novo; nenhum código, CSV ou catálogo mudou. A conferência na Liturgia Diária CNBB continua pendente, porque o site carrega o conteúdo por JavaScript.
  - Testes: `pytest` passou (43 testes; Python 3.13 local, o CI usa 3.12). `flutter analyze` e `flutter test` não rodados nesta etapa (só `.md` novo; mesmo critério das etapas C01 anteriores). Última validação de código Flutter: T04d (`flutter analyze` sem issues; `flutter test` 71 passou). Backend não tocado.
 
@@ -19,10 +19,10 @@ Para o Wanderson: (a) decidir o tom do Domingo de Ramos (21/03) e da Semana Sant
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-1. **C01-L17 em diante — Reflexões (Domingo de Ramos, Semana Santa e Tríduo), lotes seguintes até o fim do calendário (31/03/2027):** um lote por etapa, a partir de 21/03/2027 (ler o CSV e fazer 7 textos, com o tom confirmado). Na Semana Santa e no Tríduo, confirmar com o Wanderson o tom antes de escrever. C01-L17 já está preparada no topo.
-2. **S01 — Assinatura do AAB:** aplicar no gradle a leitura de `key.properties` (sem segredo no repo), seguindo `docs/roteiro-assinatura-aab.md`.
+2. **S01 — Assinatura do AAB:** aplicar no gradle a leitura de `key.properties` (sem segredo no repo), seguindo `docs/roteiro-assinatura-aab.md`. Em andamento.
 
 ## Bloqueadas (esperando decisão do Wanderson)
+- C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
 - A02 applicationId e novo app Firebase — D01 (nome final) e D06 (domínio).
 - gen_site real (privacidade/exclusão de conta) — D06.
 - Reflexões no CSV — D04 (revisor) e revisão do lote 1.
