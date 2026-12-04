@@ -4,13 +4,20 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: S01 — Assinatura do AAB (iniciada 2026-12-04 12:52 UTC)
-- Última execução: 2026-12-03 (UTC) — C01-L16 concluída: `docs/reflexoes-rascunho-quaresma-lote16.md` com 6 rascunhos (15/03 a 20/03). O 21/03 (Domingo de Ramos) ficou pendente, porque a confirmação de tom da Semana Santa não está registrada. Só `.md` novo; nenhum código, CSV ou catálogo mudou. A conferência na Liturgia Diária CNBB continua pendente, porque o site carrega o conteúdo por JavaScript.
- - Testes: `pytest` passou (43 testes; Python 3.13 local, o CI usa 3.12). `flutter analyze` e `flutter test` não rodados nesta etapa (só `.md` novo; mesmo critério das etapas C01 anteriores). Última validação de código Flutter: T04d (`flutter analyze` sem issues; `flutter test` 71 passou). Backend não tocado.
+- Em andamento: (nenhuma)
+- Última execução: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 71 passou (Flutter 3.41.9, mesmo do CI). O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**C01-L17 — Reflexões do Domingo de Ramos e da Semana Santa (21/03/2027 a 27/03/2027), 7 textos:** só se o Wanderson confirmar o tom do Domingo de Ramos e da Semana Santa (ver "Para o Wanderson"). Ler antes as referências do CSV para essas datas e conferir repetição com os lotes 2 a 16. Escrever em `docs/reflexoes-rascunho-semana-santa-lote17.md`, no mesmo formato. Sem confirmação de tom, a próxima execução não escreve a Semana Santa: move C01-L17 para "Bloqueadas" e pega a próxima etapa livre da fila (S01). Só referência bíblica, nunca o texto (D05). CSV, catálogo e código não mudam. Um commit e push para o lote.
-Para o Wanderson: (a) decidir o tom do Domingo de Ramos (21/03) e da Semana Santa (22/03 a 27/03) e do Tríduo Pascal antes de essas etapas; (b) revisar os lotes 9 a 16 (D04). No lote 16: 18/03 (Jo 8,51-59, a afirmação sobre Abraão) precisa de confirmação de tom; 19/03 é festa de São José, com tom de festa e sem devoção extra; 20/03 descreve o medo que afasta, sem atribuir a decisão a nenhum grupo; (c) confirmar se a Quaresma segue no formato do Tempo Comum (padrão adotado) ou ganha tom próprio; (d) conferir na CNBB as referências dos lotes 3 a 16, porque o site não pode ser lido por aqui.
+**Fila vazia.** A próxima execução lê `docs/product-roadmap.md` e `docs/release-checklist.md`, escolhe a etapa mais útil que não dependa de D01–D08, registra na fila e a executa. Se a única opção depender de decisão, move para "Bloqueadas" e relata.
+
+Para o Wanderson:
+(a) S01 está no código, mas falta o passo manual do roteiro: gerar a chave de upload no seu PC e criar `mobile/android/key.properties` (passos 1 e 2 de `docs/roteiro-assinatura-aab.md`). Sem o arquivo o AAB sai com a chave debug, e a Play recusa. Conferir depois com `flutter build appbundle --release`, porque o Gradle não foi executado aqui.
+(b) O applicationId continua `com.example.app_devocional_mobile`. Trocar depende de D01/A02 e precisa acontecer antes do primeiro upload.
+(c) Decidir o tom do Domingo de Ramos (21/03), da Semana Santa (22/03 a 27/03) e do Tríduo Pascal antes de C01-L17 (em "Bloqueadas").
+(d) Revisar os lotes 9 a 16 (D04). No lote 16: 18/03 (Jo 8,51-59, a afirmação sobre Abraão) precisa de confirmação de tom; 19/03 é festa de São José, com tom de festa e sem devoção extra; 20/03 descreve o medo que afasta, sem atribuir a decisão a nenhum grupo.
+(e) Confirmar se a Quaresma segue no formato do Tempo Comum (padrão adotado) ou ganha tom próprio.
+(f) Conferir na CNBB as referências dos lotes 3 a 16, porque o site não pode ser lido por aqui.
 
 ## Regras rápidas
 - Uma etapa por execução. Etapa "em andamento" há menos de 50 min = outra execução trabalhando: não fazer nada.
@@ -19,7 +26,7 @@ Para o Wanderson: (a) decidir o tom do Domingo de Ramos (21/03) e da Semana Sant
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-2. **S01 — Assinatura do AAB:** aplicar no gradle a leitura de `key.properties` (sem segredo no repo), seguindo `docs/roteiro-assinatura-aab.md`. Em andamento.
+(vazia — ver "Próxima etapa preparada")
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
@@ -29,6 +36,12 @@ Para o Wanderson: (a) decidir o tom do Domingo de Ramos (21/03) e da Semana Sant
 - Texto bíblico completo — D05.
 
 ## Histórico
+- **S01 — Assinatura do AAB (parte do código)** — concluída 2026-12-04 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `8107b44`).
+  - Arquivo: `mobile/android/app/build.gradle.kts`. Lê `mobile/android/key.properties` e cria o signingConfig `release` (alias, senhas e `storeFile`). Sem o arquivo, o release continua com a chave debug, como antes. Nenhum segredo, keystore, `google-services.json` ou `firebase_options.dart` real entrou no repo (conferido com `git check-ignore`).
+  - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 71 passou (Flutter 3.41.9 baixado de `flutter_infra_release`, mesmo do CI).
+  - Não validado: o Gradle não foi executado (sem Android SDK), então o `build.gradle.kts` não foi compilado nem gerou AAB. Conferir no PC do Wanderson com `flutter build appbundle --release`.
+  - Pendências: passos 1 e 2 do roteiro (keystore e key.properties) são manuais; SHA no Firebase depois do primeiro AAB; applicationId (D01/A02).
+  - Ferramenta: `add_repo` não estava disponível nesta sessão; o clone existente e o push direto na `rotina/semente` funcionaram. A `main` já era ancestral da branch (merge não necessário; checado após `git fetch --unshallow`).
 - **C01-L16 — Reflexões da Quaresma, lote 16 (15/03/2027–20/03/2027; 21/03 pendente)** — concluída 2026-12-03 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `6a5d44e`). Arquivo `docs/reflexoes-rascunho-quaresma-lote16.md` com 6 rascunhos de ~120 palavras cada. Testes: `pytest` 43 passou; Flutter não rodado (só `.md`). Pendências: tom do 21/03 e da Semana Santa; tom de 18/03; conferência na CNBB; revisão D04.
 - **C01-L15 — Reflexões da Quaresma, lote 15 (08/03/2027–14/03/2027)** — concluída 2026-12-02 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `e4d2f0a`).
   - Arquivos: `docs/reflexoes-rascunho-quaresma-lote15.md` (novo; 7 textos de 98 a 132 palavras: 08/03 Jo 4,43-54; 09/03 Jo 5,1-16; 10/03 Jo 5,17-30; 11/03 Jo 5,31-47; 12/03 Jo 7,1-2.10.25-30; 13/03 Jo 7,40-53; 14/03 Jo 12,20-33 · 5º Domingo da Quaresma, Ano B). Mesmo formato dos lotes anteriores; sem texto bíblico; cada texto termina com pergunta e passo prático. Referências copiadas do CSV. CSV, catálogo e código não mudaram.
