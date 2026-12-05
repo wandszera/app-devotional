@@ -4,7 +4,7 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: (nenhuma)
+- Em andamento: A03 — Auditoria de contraste de texto (WCAG AA) das paletas claras e escuras, iniciada 2026-12-05 12:52 UTC
 - Última execução: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
 - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 71 passou (Flutter 3.41.9, mesmo do CI). O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
@@ -26,7 +26,7 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-(vazia — ver "Próxima etapa preparada")
+- **A03 — Contraste de texto (WCAG AA)** — em andamento desde 2026-12-05 12:52 UTC. Fonte: item "Ajustes de acessibilidade" do `docs/release-checklist.md`. Medir as razões de contraste dos pares texto/fundo de `mobile/lib/src/theme/app_palette.dart` (claro e escuro), registrar em `docs/acessibilidade-contraste.md` e cobrir o tema claro com teste Flutter. Não troca cores: qualquer ajuste de cor vai para decisão do Wanderson.
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
