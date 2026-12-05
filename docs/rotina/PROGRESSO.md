@@ -4,12 +4,13 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: A03 — Auditoria de contraste de texto (WCAG AA) das paletas claras e escuras, iniciada 2026-12-05 12:52 UTC
-- Última execução: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
-- Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 71 passou (Flutter 3.41.9, mesmo do CI). O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
+- Em andamento: (nenhuma)
+- Última execução: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Testes (A03): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 73 passou (Flutter 3.41.9, mesmo do CI).
+- Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**Fila vazia.** A próxima execução lê `docs/product-roadmap.md` e `docs/release-checklist.md`, escolhe a etapa mais útil que não dependa de D01–D08, registra na fila e a executa. Se a única opção depender de decisão, move para "Bloqueadas" e relata.
+**A04 — Escala de fonte (texto grande) nas telas principais.** Teste de widget com `textScaler` de 1,5 e 2,0 no card Hoje, Progresso e Calendário, registrando overflow e texto cortado. Só testes e correções de layout que não mudem cor nem texto; o que depender de decisão de design vai para "Bloqueadas". Fonte: item de tamanho de texto do `docs/release-checklist.md`, ainda pendente.
 
 Para o Wanderson:
 (a) S01 está no código, mas falta o passo manual do roteiro: gerar a chave de upload no seu PC e criar `mobile/android/key.properties` (passos 1 e 2 de `docs/roteiro-assinatura-aab.md`). Sem o arquivo o AAB sai com a chave debug, e a Play recusa. Conferir depois com `flutter build appbundle --release`, porque o Gradle não foi executado aqui.
@@ -18,6 +19,7 @@ Para o Wanderson:
 (d) Revisar os lotes 9 a 16 (D04). No lote 16: 18/03 (Jo 8,51-59, a afirmação sobre Abraão) precisa de confirmação de tom; 19/03 é festa de São José, com tom de festa e sem devoção extra; 20/03 descreve o medo que afasta, sem atribuir a decisão a nenhum grupo.
 (e) Confirmar se a Quaresma segue no formato do Tempo Comum (padrão adotado) ou ganha tom próprio.
 (f) Conferir na CNBB as referências dos lotes 3 a 16, porque o site não pode ser lido por aqui.
+(g) Cores de contraste (A03, `docs/acessibilidade-contraste.md`): decidir o tom do título litúrgico no card Hoje (no claro, 4,15:1 no fim do gradiente; precisa de 4,5:1), o dourado claro do tema escuro (2,25:1 como texto) e o contorno de campos de texto e interruptor (1,61:1 no claro; mínimo 3:1). A rotina não muda cor sem sua decisão.
 
 ## Regras rápidas
 - Uma etapa por execução. Etapa "em andamento" há menos de 50 min = outra execução trabalhando: não fazer nada.
@@ -26,7 +28,7 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-- **A03 — Contraste de texto (WCAG AA)** — em andamento desde 2026-12-05 12:52 UTC. Fonte: item "Ajustes de acessibilidade" do `docs/release-checklist.md`. Medir as razões de contraste dos pares texto/fundo de `mobile/lib/src/theme/app_palette.dart` (claro e escuro), registrar em `docs/acessibilidade-contraste.md` e cobrir o tema claro com teste Flutter. Não troca cores: qualquer ajuste de cor vai para decisão do Wanderson.
+- A04 — Escala de fonte (texto grande) nas telas principais. Escopo e critério: ver "Próxima etapa preparada".
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
@@ -34,8 +36,15 @@ Para o Wanderson:
 - gen_site real (privacidade/exclusão de conta) — D06.
 - Reflexões no CSV — D04 (revisor) e revisão do lote 1.
 - Texto bíblico completo — D05.
+- Cores de contraste (A03) — decisão de cor do Wanderson, item (g) de "Para o Wanderson".
 
 ## Histórico
+- **A03 — Contraste de texto (WCAG AA)** — concluída 2026-12-05 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `0a674a4`).
+  - Arquivos: `docs/acessibilidade-contraste.md` (novo: método, 15 pares de texto que passam, pontos que pedem decisão); `mobile/test/acessibilidade_contraste_test.dart` (novo, 2 testes: pares de texto que passam nos temas claro e escuro, mínimo 4,5:1); `docs/release-checklist.md` (item de acessibilidade marcado como em andamento). Nenhuma cor de `app_palette.dart` foi alterada.
+  - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 73 passou (71 + 2 novos), Flutter 3.41.9.
+  - Não validado: captura visual; escala de fonte e leitor de tela (ficam para A04 e etapa seguinte).
+  - Ambiente: `add_repo` não estava disponível; o push direto na `rotina/semente` funcionou (checado com dry-run antes). O `gh` tinha token inválido, mas o git autenticou. O SDK do Flutter ficou em `scratchpad` (fora do repo) e liberei esse caminho em `safe.directory` do git global.
+  - Pendências: decisões de cor (item (g) em "Para o Wanderson").
 - **S01 — Assinatura do AAB (parte do código)** — concluída 2026-12-04 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `8107b44`).
   - Arquivo: `mobile/android/app/build.gradle.kts`. Lê `mobile/android/key.properties` e cria o signingConfig `release` (alias, senhas e `storeFile`). Sem o arquivo, o release continua com a chave debug, como antes. Nenhum segredo, keystore, `google-services.json` ou `firebase_options.dart` real entrou no repo (conferido com `git check-ignore`).
   - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 71 passou (Flutter 3.41.9 baixado de `flutter_infra_release`, mesmo do CI).
