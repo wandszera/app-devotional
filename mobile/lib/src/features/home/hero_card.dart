@@ -55,20 +55,24 @@ class HeroCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const CrossMark(size: 18),
-                  const SizedBox(width: 10),
-                  Text(
-                    date.toUpperCase(),
-                    style: TextStyle(
-                      color: context.palette.goldLight,
-                      fontSize: 12,
-                      letterSpacing: 1.4,
-                      fontWeight: FontWeight.w600,
+              Expanded(
+                child: Row(
+                  children: [
+                    const CrossMark(size: 18),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        date.toUpperCase(),
+                        style: TextStyle(
+                          color: context.palette.goldLight,
+                          fontSize: 12,
+                          letterSpacing: 1.4,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               if (onToggleFavorite != null)
                 IconButton(

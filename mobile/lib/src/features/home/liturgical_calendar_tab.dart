@@ -4,6 +4,7 @@ import '../../models/gospel_models.dart';
 import '../../services/api_client.dart';
 import '../../services/gospel_store.dart';
 import 'gospel_reader_page.dart';
+import 'home_layout_widgets.dart';
 import 'home_state_widgets.dart';
 
 class LiturgicalCalendarTab extends StatefulWidget {
@@ -134,11 +135,11 @@ class _LiturgicalCalendarTabState extends State<LiturgicalCalendarTab> {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 7,
               mainAxisSpacing: 6,
               crossAxisSpacing: 6,
-              childAspectRatio: 0.88,
+              childAspectRatio: 0.88 / fatorDeTextoDoSistema(context),
             ),
             itemCount: leadingDays + daysInMonth,
             itemBuilder: (context, index) {
@@ -241,21 +242,33 @@ class _CalendarDay extends StatelessWidget {
               children: [
                 Text(
                   '$day',
+                  // Número do dia numa linha só: nunca quebra dentro da célula.
+                  softWrap: false,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         fontWeight: isToday ? FontWeight.w800 : FontWeight.w600,
                       ),
                 ),
                 const Spacer(),
                 if (hasGospel)
-                  Wrap(
-                    spacing: 2,
-                    children: [
-                      const Icon(Icons.menu_book, size: 14),
-                      if (personal!.isFavorite)
-                        const Icon(Icons.favorite, size: 12, color: Colors.redAccent),
-                      if (personal.hasNote)
-                        const Icon(Icons.sticky_note_2, size: 12),
-                    ],
+                  // Ícones numa linha só: se não couberem na célula, encolhem
+                  // em vez de empilhar e estourar a altura da grade.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.menu_book, size: 14),
+                        if (personal!.isFavorite) ...[
+                          const SizedBox(width: 2),
+                          const Icon(Icons.favorite, size: 12, color: Colors.redAccent),
+                        ],
+                        if (personal.hasNote) ...[
+                          const SizedBox(width: 2),
+                          const Icon(Icons.sticky_note_2, size: 12),
+                        ],
+                      ],
+                    ),
                   ),
               ],
             ),

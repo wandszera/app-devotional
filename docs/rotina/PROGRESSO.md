@@ -4,13 +4,14 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: A04 — Escala de fonte (iniciada 2026-12-06 12:52 UTC)
-- Última execução: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Em andamento: (nenhuma)
+- Última execução: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Testes (A04): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 antigos + 10 novos de `escala_texto_test.dart`), Flutter 3.41.9.
 - Testes (A03): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 73 passou (Flutter 3.41.9, mesmo do CI).
 - Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**A04 — Escala de fonte (texto grande) nas telas principais.** Teste de widget com `textScaler` de 1,5 e 2,0 no card Hoje, Progresso e Calendário, registrando overflow e texto cortado. Só testes e correções de layout que não mudem cor nem texto; o que depender de decisão de design vai para "Bloqueadas". Fonte: item de tamanho de texto do `docs/release-checklist.md`, ainda pendente.
+**A05 — Leitura por tela (rótulos semânticos) nas telas Hoje, Progresso e Calendário.** Botões só com ícone (favoritar no card Hoje, emblemas de progresso, ícones do calendário) ganham rótulo de leitor de tela, e um teste com `tester.getSemantics` confere os rótulos. Não muda texto visível nem cor. Se algum rótulo pedir texto novo em português, o texto entra como proposta na lista "Para o Wanderson" para ele revisar antes de ir para o app. Fonte: item de leitura por tela do `docs/release-checklist.md`, ainda pendente.
 
 Para o Wanderson:
 (a) S01 está no código, mas falta o passo manual do roteiro: gerar a chave de upload no seu PC e criar `mobile/android/key.properties` (passos 1 e 2 de `docs/roteiro-assinatura-aab.md`). Sem o arquivo o AAB sai com a chave debug, e a Play recusa. Conferir depois com `flutter build appbundle --release`, porque o Gradle não foi executado aqui.
@@ -20,6 +21,7 @@ Para o Wanderson:
 (e) Confirmar se a Quaresma segue no formato do Tempo Comum (padrão adotado) ou ganha tom próprio.
 (f) Conferir na CNBB as referências dos lotes 3 a 16, porque o site não pode ser lido por aqui.
 (g) Cores de contraste (A03, `docs/acessibilidade-contraste.md`): decidir o tom do título litúrgico no card Hoje (no claro, 4,15:1 no fim do gradiente; precisa de 4,5:1), o dourado claro do tema escuro (2,25:1 como texto) e o contorno de campos de texto e interruptor (1,61:1 no claro; mínimo 3:1). A rotina não muda cor sem sua decisão.
+(h) Escala de texto (A04): conferir no celular ou no web com o texto do sistema grande as telas Hoje, Progresso e Calendário. Mudanças de layout, sem cor nem texto: no calendário, a célula ficou mais alta com texto grande e os ícones (leitura, favorito, anotação) encolhem quando não cabem; os emblemas de progresso agora têm altura pelo conteúdo, então no tamanho padrão podem parecer um pouco diferentes. A captura visual não foi feita, e o teste usa a fonte de teste do Flutter, que tem alturas de linha diferentes das da fonte do app.
 
 ## Regras rápidas
 - Uma etapa por execução. Etapa "em andamento" há menos de 50 min = outra execução trabalhando: não fazer nada.
@@ -28,7 +30,7 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-- (A04 em andamento — ver "Estado")
+- A05 — Leitura por tela (rótulos semânticos) nas telas principais. Escopo e critério: ver "Próxima etapa preparada".
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
@@ -39,6 +41,13 @@ Para o Wanderson:
 - Cores de contraste (A03) — decisão de cor do Wanderson, item (g) de "Para o Wanderson".
 
 ## Histórico
+- **A04 — Escala de fonte (texto grande)** — concluída 2026-12-06 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `5b9eb5e`).
+  - Arquivos: `mobile/test/escala_texto_test.dart` (novo, 10 testes: Hoje, Progresso e Calendário em 1,0x, 1,5x e 2,0x, checando overflow e texto cortado por `maxLines`, mais um teste que prova que o detector acusa texto cortado); `mobile/lib/src/features/home/liturgical_calendar_tab.dart` (proporção da célula acompanha o texto; número do dia não quebra linha; ícones numa linha só, encolhendo se faltar espaço); `progress_badges_widget.dart` (grade de emblemas virou `Wrap` com altura pelo conteúdo); `hero_card.dart` (data do cabeçalho em `Expanded`); `retention_primitives.dart` (texto do `MetaPill` pode quebrar dentro do pill); `home_layout_widgets.dart` (helper `fatorDeTextoDoSistema`); `docs/release-checklist.md` (item de acessibilidade atualizado).
+  - O que estourava antes: no calendário, o dia com favorito e anotação empilhava os ícones e estourava a célula, já em 1,0x nos testes; os emblemas estouravam em 1,0x (8 px); o cabeçalho do card Hoje e o pill de status estouravam em 1,5x e 2,0x. Tudo corrigido só com layout. Nenhuma cor e nenhum texto mudou (conferido no diff).
+  - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 + 10), Flutter 3.41.9.
+  - Não validado: captura visual (build web + Playwright) não feita; a fonte de teste do Flutter dá alturas diferentes da fonte do app, então o teste de overflow é uma aproximação; leitor de tela não tocado (A05).
+  - Ambiente: `add_repo` não estava disponível nesta sessão; o clone existia e o push direto na `rotina/semente` funcionou. O clone estava raso (`--depth=50`): foi completado com `git fetch --unshallow` e o `main` já era ancestral da branch (0 commits faltando), então nenhum merge foi necessário. O Flutter 3.41.9 foi extraído em `scratchpad` (fora do repo). Para o git aceitar o repo nessa pasta, adicionei `safe.directory` no git global do ambiente.
+  - Pendências: item (h) de "Para o Wanderson".
 - **A03 — Contraste de texto (WCAG AA)** — concluída 2026-12-05 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `0a674a4`).
   - Arquivos: `docs/acessibilidade-contraste.md` (novo: método, 15 pares de texto que passam, pontos que pedem decisão); `mobile/test/acessibilidade_contraste_test.dart` (novo, 2 testes: pares de texto que passam nos temas claro e escuro, mínimo 4,5:1); `docs/release-checklist.md` (item de acessibilidade marcado como em andamento). Nenhuma cor de `app_palette.dart` foi alterada.
   - Testes: `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 73 passou (71 + 2 novos), Flutter 3.41.9.

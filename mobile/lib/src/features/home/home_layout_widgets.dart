@@ -44,3 +44,10 @@ class HomeGap24 extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const SizedBox(height: 24);
 }
+
+/// Quanto o texto do sistema está ampliado (1,0 no padrão, nunca menor).
+/// Usado para deixar células de grade mais altas quando o texto cresce.
+double fatorDeTextoDoSistema(BuildContext context) {
+  final fator = MediaQuery.textScalerOf(context).scale(14) / 14;
+  return fator < 1 ? 1 : fator;
+}

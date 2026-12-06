@@ -36,23 +36,24 @@ class ProgressBadgesWidget extends StatelessWidget {
               ),
             ],
           ),
-          child: GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              mainAxisSpacing: 20,
-              crossAxisSpacing: 20,
-              childAspectRatio: 0.85,
-            ),
-            itemCount: _milestones.length,
-            itemBuilder: (context, index) {
-              final milestone = _milestones[index];
-              final isUnlocked = streak.longestStreak >= milestone;
-
-              return _BadgeItem(
-                milestone: milestone,
-                isUnlocked: isUnlocked,
+          child: LayoutBuilder(
+            builder: (context, restricoes) {
+              // 3 emblemas por linha, com 20 pt entre eles. A altura de cada
+              // emblema segue o conteúdo, então o texto ampliado não estoura.
+              final largura = (restricoes.maxWidth - 40) / 3;
+              return Wrap(
+                spacing: 20,
+                runSpacing: 20,
+                children: [
+                  for (final milestone in _milestones)
+                    SizedBox(
+                      width: largura,
+                      child: _BadgeItem(
+                        milestone: milestone,
+                        isUnlocked: streak.longestStreak >= milestone,
+                      ),
+                    ),
+                ],
               );
             },
           ),
