@@ -24,7 +24,7 @@ Legenda: `[x]` concluído · `[-]` em andamento · `[ ]` pendente · `[!]` depen
 - [ ] Revisão editorial das referências, celebrações e reflexões de setembro.
 - [ ] Definir fonte licenciada ou autorização para mostrar texto bíblico completo dentro do app.
 - [ ] Processo editorial para publicar os meses seguintes.
-- [-] Ajustes de acessibilidade: contraste auditado em `docs/acessibilidade-contraste.md` (decisões de cor pendentes); tamanho de texto testado em 1,0x, 1,5x e 2,0x nas telas Hoje, Progresso e Calendário (`mobile/test/escala_texto_test.dart`), sem captura visual; leitura por tela ainda não.
+- [-] Ajustes de acessibilidade: contraste auditado em `docs/acessibilidade-contraste.md` (decisões de cor pendentes); tamanho de texto testado em 1,0x, 1,5x e 2,0x nas telas Hoje, Progresso e Calendário (`mobile/test/escala_texto_test.dart`), sem captura visual; rótulos para leitor de tela nessas telas (`mobile/test/leitura_tela_test.dart`), sem teste com TalkBack ou VoiceOver em aparelho.
 - [ ] Teste completo em Android: instalação limpa, login, leitura, anotação, favorito, conclusão, reinício e modo avião.
 - [ ] Recuperação de acesso, exclusão de conta e informações de privacidade.
 - [ ] Identidade definitiva do Android, assinatura de produção e versão de lançamento.

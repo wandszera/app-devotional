@@ -107,10 +107,18 @@ class _BadgeItem extends StatelessWidget {
                 : [],
           ),
           child: Center(
-            child: Icon(
-              isUnlocked ? Icons.emoji_events_rounded : Icons.lock_rounded,
-              color: isUnlocked ? context.palette.onPrimary : context.palette.borderStrong,
-              size: 32,
+            // O estado (conquistado ou bloqueado) era só o ícone. O nó próprio
+            // (container) impede que o rótulo se misture com o texto ao lado.
+            child: Semantics(
+              container: true,
+              excludeSemantics: true,
+              label: 'Marco de $milestone dias, '
+                  '${isUnlocked ? 'conquistado' : 'bloqueado'}',
+              child: Icon(
+                isUnlocked ? Icons.emoji_events_rounded : Icons.lock_rounded,
+                color: isUnlocked ? context.palette.onPrimary : context.palette.borderStrong,
+                size: 32,
+              ),
             ),
           ),
         ),

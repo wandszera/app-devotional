@@ -26,6 +26,7 @@ class ProgressHistoryListItem extends StatelessWidget {
         leading: Icon(
           completed ? Icons.check_circle : Icons.circle_outlined,
           color: colorScheme.primary,
+          semanticLabel: completed ? 'Concluído' : 'Não concluído',
         ),
         title: Text(date),
         subtitle: const Text('Devocional marcado como concluído'),

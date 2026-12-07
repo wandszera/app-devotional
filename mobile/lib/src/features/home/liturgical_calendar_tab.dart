@@ -219,9 +219,16 @@ class _CalendarDay extends StatelessWidget {
     final personal = entry?.personalState;
     return Semantics(
       button: hasGospel,
-      label: hasGospel
-          ? 'Dia $day, Evangelho disponível'
-          : 'Dia $day, Evangelho ainda não publicado',
+      // Os ícones de favorito, anotação e o destaque de hoje também entram no
+      // rótulo: antes só o leitor de tela não os anunciava.
+      label: [
+        hasGospel
+            ? 'Dia $day, Evangelho disponível'
+            : 'Dia $day, Evangelho ainda não publicado',
+        if (personal?.isFavorite ?? false) 'favoritado',
+        if (personal?.hasNote ?? false) 'com anotação',
+        if (isToday) 'hoje',
+      ].join(', '),
       child: Material(
         color: hasGospel ? Colors.white : colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
@@ -240,13 +247,17 @@ class _CalendarDay extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '$day',
-                  // Número do dia numa linha só: nunca quebra dentro da célula.
-                  softWrap: false,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontWeight: isToday ? FontWeight.w800 : FontWeight.w600,
-                      ),
+                // O número já está no rótulo da célula: fica fora da leitura
+                // para não ser anunciado duas vezes.
+                ExcludeSemantics(
+                  child: Text(
+                    '$day',
+                    // Número do dia numa linha só: nunca quebra dentro da célula.
+                    softWrap: false,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontWeight: isToday ? FontWeight.w800 : FontWeight.w600,
+                        ),
+                  ),
                 ),
                 const Spacer(),
                 if (hasGospel)

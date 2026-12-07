@@ -78,25 +78,32 @@ class ProgressCalendarCard extends StatelessWidget {
               final isCompleted = completedMap[key] ?? false;
               final isToday = isSameDay(cellDate, DateTime.now());
 
-              return Container(
-                decoration: BoxDecoration(
-                  color: isCompleted
-                      ? colorScheme.primary
-                      : colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(14),
-                  border: isToday
-                      ? Border.all(
-                          color: colorScheme.secondary,
-                          width: 2,
-                        )
-                      : null,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  '$dayNumber',
-                  style: TextStyle(
-                    color: isCompleted ? context.palette.onPrimary : colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w600,
+              // Concluído antes era só cor: o leitor de tela precisa do estado.
+              return Semantics(
+                excludeSemantics: true,
+                label: 'Dia $dayNumber, '
+                    '${isCompleted ? 'concluído' : 'não concluído'}'
+                    '${isToday ? ', hoje' : ''}',
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: isCompleted
+                        ? colorScheme.primary
+                        : colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(14),
+                    border: isToday
+                        ? Border.all(
+                            color: colorScheme.secondary,
+                            width: 2,
+                          )
+                        : null,
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$dayNumber',
+                    style: TextStyle(
+                      color: isCompleted ? context.palette.onPrimary : colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               );

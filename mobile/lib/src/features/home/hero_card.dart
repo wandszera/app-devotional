@@ -76,6 +76,10 @@ class HeroCard extends StatelessWidget {
               ),
               if (onToggleFavorite != null)
                 IconButton(
+                  // Nome para leitor de tela: o ícone sozinho não diz nada.
+                  tooltip: isFavorited
+                      ? 'Remover dos favoritos'
+                      : 'Adicionar aos favoritos',
                   onPressed: () {
                     // Prevent inkwell from triggering open
                     onToggleFavorite?.call();
