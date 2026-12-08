@@ -4,7 +4,7 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: A06 — Conferência visual de A04 e A05 (iniciada 2026-12-08 12:51 UTC).
+- Em andamento: A06 — Conferência visual de A04 e A05 (iniciada 2026-12-08 09:0x UTC; BLOQUEADA em 2026-12-08 13:00 UTC: ver "Próxima etapa preparada"). Não há commit de código; só este arquivo.
 - Última execução: 2026-12-07 (UTC) — A05 concluída: rótulos para leitor de tela nas telas Hoje, Progresso e Calendário (favorito, dias concluídos, emblemas, histórico e células do calendário), com `mobile/test/leitura_tela_test.dart`; nenhum texto visível nem cor mudou. Anterior: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
 - Testes (A05): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 94 passou (73 antigos + 10 de `escala_texto_test.dart` + 11 novos de `leitura_tela_test.dart`), Flutter 3.41.9. Não houve teste com TalkBack ou VoiceOver: só a árvore de semântica do Flutter.
 - Testes (A04): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 antigos + 10 novos de `escala_texto_test.dart`), Flutter 3.41.9.
@@ -12,7 +12,13 @@ marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/
 - Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**A06 — Conferência visual de A04 e A05 (capturas em 1,0x e 2,0x).** Gerar `flutter build web --dart-define=API_BASE_URL=http://localhost:8000`, subir o backend com uvicorn e capturar as telas Hoje, Progresso e Calendário com Playwright (use o Chromium já instalado no ambiente; `/usr/bin/google-chrome` só se existir). Enviar as capturas ao Wanderson com SendUserFile para ele conferir o texto grande e que as cores não mudaram. Não altera código de tela. Se o build web ou o Playwright não rodarem aqui, a etapa registra o bloqueio e pega a próxima livre.
+**A06 — Conferência visual de A04 e A05 (capturas em 1,0x e 2,0x). BLOQUEADA nesta rodada.**
+Motivos verificados em 2026-12-08:
+- O app abre na tela de login; Hoje, Progresso e Calendário só aparecem com conta autenticada. A rotina não cria conta (regra de segurança), então o caminho pelo navegador não chega às telas.
+- A captura por teste de widget (`flutter test`) renderiza as telas, mas com a fonte de fallback do Flutter: o texto vira blocos sólidos e não dá para julgar tamanho de texto nem cor. Por isso não foi enviada nenhuma imagem como conferência.
+- Ambiente: Flutter 3.41.9 extraído em `scratchpad`; `flutter analyze` sem issues e `flutter test` 94 passou, `flutter build web` ok, `pytest` 43 passou.
+Para destravar, a conferência precisa de uma destas opções (escolha do Wanderson): (1) ele mesmo abre o app web ou no celular com conta e tira as capturas em 1,0x e 2,0x; (2) ele autoriza uma conta de teste local no banco de desenvolvimento (fora de serviços externos) para a rotina rodar o build web com Playwright; (3) aceita que a checagem seja feita com a fonte de fallback, sabendo que só mede largura e corte de texto, não a aparência.
+Quando destravada, a próxima execução faz A06 do início (ver "Bloqueadas").
 
 Para o Wanderson:
 (a) S01 está no código, mas falta o passo manual do roteiro: gerar a chave de upload no seu PC e criar `mobile/android/key.properties` (passos 1 e 2 de `docs/roteiro-assinatura-aab.md`). Sem o arquivo o AAB sai com a chave debug, e a Play recusa. Conferir depois com `flutter build appbundle --release`, porque o Gradle não foi executado aqui.
@@ -34,9 +40,9 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-- A06 — Conferência visual de A04 e A05 (capturas em 1,0x e 2,0x). Escopo e critério: ver "Próxima etapa preparada".
 
 ## Bloqueadas (esperando decisão do Wanderson)
+- A06 — Conferência visual de A04/A05: precisa de conta de teste autorizada ou captura feita pelo Wanderson (ver "Próxima etapa preparada"). Bloqueada em 2026-12-08 13:00 UTC.
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
 - A02 applicationId e novo app Firebase — D01 (nome final) e D06 (domínio).
 - gen_site real (privacidade/exclusão de conta) — D06.
