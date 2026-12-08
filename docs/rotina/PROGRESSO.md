@@ -4,7 +4,7 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: A06 — Conferência visual de A04 e A05 (iniciada 2026-12-08 09:0x UTC; BLOQUEADA em 2026-12-08 13:00 UTC: ver "Próxima etapa preparada"). Não há commit de código; só este arquivo.
+- Em andamento: A06 — Conferência visual de A04 e A05 (iniciada 2026-12-08 12:51 UTC; BLOQUEADA em 2026-12-08 13:00 UTC: ver "Próxima etapa preparada"). Não há commit de código; só este arquivo.
 - Última execução: 2026-12-07 (UTC) — A05 concluída: rótulos para leitor de tela nas telas Hoje, Progresso e Calendário (favorito, dias concluídos, emblemas, histórico e células do calendário), com `mobile/test/leitura_tela_test.dart`; nenhum texto visível nem cor mudou. Anterior: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
 - Testes (A05): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 94 passou (73 antigos + 10 de `escala_texto_test.dart` + 11 novos de `leitura_tela_test.dart`), Flutter 3.41.9. Não houve teste com TalkBack ou VoiceOver: só a árvore de semântica do Flutter.
 - Testes (A04): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 antigos + 10 novos de `escala_texto_test.dart`), Flutter 3.41.9.
@@ -13,7 +13,7 @@ marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/
 
 ## Próxima etapa preparada
 **A06 — Conferência visual de A04 e A05 (capturas em 1,0x e 2,0x). BLOQUEADA nesta rodada.**
-Motivos verificados em 2026-12-08:
+Motivos verificados em 2026-12-08 13:00 UTC:
 - O app abre na tela de login; Hoje, Progresso e Calendário só aparecem com conta autenticada. A rotina não cria conta (regra de segurança), então o caminho pelo navegador não chega às telas.
 - A captura por teste de widget (`flutter test`) renderiza as telas, mas com a fonte de fallback do Flutter: o texto vira blocos sólidos e não dá para julgar tamanho de texto nem cor. Por isso não foi enviada nenhuma imagem como conferência.
 - Ambiente: Flutter 3.41.9 extraído em `scratchpad`; `flutter analyze` sem issues e `flutter test` 94 passou, `flutter build web` ok, `pytest` 43 passou.
