@@ -4,8 +4,8 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: F01 — Preparar testes de integração offline (calendário, catálogo e fila de conclusões), iniciada 2026-12-09 12:52 UTC. Só documentação nesta rodada; nenhum código muda.
-- Bloqueada: A06 — Conferência visual de A04 e A05 (bloqueada em 2026-12-08 13:00 UTC; ver "Bloqueadas"). O marcador antigo de "em andamento" expirou e foi retirado.
+- Em andamento: nenhuma.
+- Última execução: 2026-12-09 (UTC) — fila vazia; F01 (testes de integração offline) foi preparada e registrada na fila, sem mudança de código. A06 segue bloqueada (ver "Bloqueadas"); o marcador antigo de "em andamento" dela expirou em 2026-12-08 e foi retirado.
 - Última execução: 2026-12-07 (UTC) — A05 concluída: rótulos para leitor de tela nas telas Hoje, Progresso e Calendário (favorito, dias concluídos, emblemas, histórico e células do calendário), com `mobile/test/leitura_tela_test.dart`; nenhum texto visível nem cor mudou. Anterior: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
 - Testes (A05): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 94 passou (73 antigos + 10 de `escala_texto_test.dart` + 11 novos de `leitura_tela_test.dart`), Flutter 3.41.9. Não houve teste com TalkBack ou VoiceOver: só a árvore de semântica do Flutter.
 - Testes (A04): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 antigos + 10 novos de `escala_texto_test.dart`), Flutter 3.41.9.
@@ -13,13 +13,16 @@ marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/
 - Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**A06 — Conferência visual de A04 e A05 (capturas em 1,0x e 2,0x). BLOQUEADA nesta rodada.**
-Motivos verificados em 2026-12-08 13:00 UTC:
-- O app abre na tela de login; Hoje, Progresso e Calendário só aparecem com conta autenticada. A rotina não cria conta (regra de segurança), então o caminho pelo navegador não chega às telas.
-- A captura por teste de widget (`flutter test`) renderiza as telas, mas com a fonte de fallback do Flutter: o texto vira blocos sólidos e não dá para julgar tamanho de texto nem cor. Por isso não foi enviada nenhuma imagem como conferência.
-- Ambiente: Flutter 3.41.9 extraído em `scratchpad`; `flutter analyze` sem issues e `flutter test` 94 passou, `flutter build web` ok, `pytest` 43 passou.
-Para destravar, a conferência precisa de uma destas opções (escolha do Wanderson): (1) ele mesmo abre o app web ou no celular com conta e tira as capturas em 1,0x e 2,0x; (2) ele autoriza uma conta de teste local no banco de desenvolvimento (fora de serviços externos) para a rotina rodar o build web com Playwright; (3) aceita que a checagem seja feita com a fonte de fallback, sabendo que só mede largura e corte de texto, não a aparência.
-Quando destravada, a próxima execução faz A06 do início (ver "Bloqueadas").
+**F01 — Testes de integração offline (calendário, catálogo e fila de conclusões). Pronta para a próxima execução.**
+- Origem: `docs/release-checklist.md`, item "Adicionar testes de integração para calendário, catálogo e sincronização offline".
+- Estado verificado em 2026-12-09: há testes unitários em `mobile/test/offline_completion_queue_test.dart` (4 casos: envio em ordem, para no primeiro erro do servidor, sem rede e 404, migração do formato antigo), `liturgical_calendar_test.dart` (2 widgets) e `bundled_gospel_catalogue_test.dart` (2). Não existe `mobile/integration_test/` nem o pacote `integration_test` no `pubspec.yaml`; o CI roda só `flutter test`.
+- Lacunas a cobrir: (1) conclusão feita perto da virada do dia e sincronizada depois, usando `completed_date` (`mobile/lib/src/services/api_client.dart`, fila `pending_completions_*`); (2) vários dias sem rede seguidos de uma única sincronização; (3) Hoje e Calendário lendo o mesmo catálogo, sem teste que cruze as duas telas.
+- Escopo: só `mobile/test/`, com `flutter_test`, sem mudança de API e sem backend. Arquivo provável: `mobile/test/sincronizacao_offline_integracao_test.dart`, com os helpers de `mobile/test/support/`.
+- Se um teste revelar bug de código de produção: não corrigir na mesma rodada; registrar em "Bloqueadas" ou na fila como etapa própria.
+- Aceite: testes novos passam; `flutter analyze` sem issues; `flutter test` passa com mais de 94 testes; `pytest` passa com 43; nenhum texto visível nem cor muda; nenhum arquivo de produção muda.
+- Depende de decisão sua: item (l) de "Para o Wanderson" (usar o pacote `integration_test` ou ficar só no `flutter_test`).
+
+**A06 — Conferência visual de A04 e A05. Bloqueada** (ver "Bloqueadas" para os motivos e as opções de destravamento).
 
 Para o Wanderson:
 (a) S01 está no código, mas falta o passo manual do roteiro: gerar a chave de upload no seu PC e criar `mobile/android/key.properties` (passos 1 e 2 de `docs/roteiro-assinatura-aab.md`). Sem o arquivo o AAB sai com a chave debug, e a Play recusa. Conferir depois com `flutter build appbundle --release`, porque o Gradle não foi executado aqui.
@@ -30,7 +33,8 @@ Para o Wanderson:
 (f) Conferir na CNBB as referências dos lotes 3 a 16, porque o site não pode ser lido por aqui.
 (g) Cores de contraste (A03, `docs/acessibilidade-contraste.md`): decidir o tom do título litúrgico no card Hoje (no claro, 4,15:1 no fim do gradiente; precisa de 4,5:1), o dourado claro do tema escuro (2,25:1 como texto) e o contorno de campos de texto e interruptor (1,61:1 no claro; mínimo 3:1). A rotina não muda cor sem sua decisão.
 (i) Textos novos para o leitor de tela (A05), para revisar antes de virar regra: "favoritado", "com anotação" e "hoje" (células do calendário); "concluído" e "não concluído" (dias do Progresso e histórico); "Marco de N dias, conquistado" ou "bloqueado" (emblemas). O botão de favorito reaproveita "Adicionar aos favoritos" e "Remover dos favoritos", que já existem no app; esse nome aparece como dica ao segurar o botão.
-(j) Dois problemas de texto visível que achei e não mudei, por estarem fora do escopo de A05: o histórico detalhado diz "Devocional marcado como concluído" também nos dias não concluídos (`progress_history_list_item.dart`); e o cabeçalho do calendário é fixo em "Setembro de 2026" (`liturgical_calendar_tab.dart`, linha 114), mesmo quando o mês é outro. Diga se a rotina corrige; texto em português só muda com sua aprovação.
+(j) Dois problemas de texto visível que achei e não mudei, por estarem fora do escopo de A05: o histórico detalhado diz "Devocional marcado como concluído" também nos dias não concluídos (`progress_history_list_item.dart`, linha 32); e o cabeçalho do calendário é fixo em "Setembro de 2026" (`liturgical_calendar_tab.dart`, linha 114), mesmo quando o mês é outro. Diga se a rotina corrige; texto em português só muda com sua aprovação.
+(l) F01 (testes offline): pode usar o pacote `integration_test` (dependência nova no `pubspec.yaml`) ou ficar só no `flutter_test`, que o CI já roda. Padrão proposto: só `flutter_test`, sem dependência nova.
 (k) Leitura por tela (A05) não tem teste com TalkBack (Android) ou VoiceOver (iOS) em aparelho real. Isso só você pode fazer; o item de leitura por tela do checklist fica aberto até lá.
 (h) Escala de texto (A04): conferir no celular ou no web com o texto do sistema grande as telas Hoje, Progresso e Calendário. Mudanças de layout, sem cor nem texto: no calendário, a célula ficou mais alta com texto grande e os ícones (leitura, favorito, anotação) encolhem quando não cabem; os emblemas de progresso agora têm altura pelo conteúdo, então no tamanho padrão podem parecer um pouco diferentes. A captura visual não foi feita, e o teste usa a fonte de teste do Flutter, que tem alturas de linha diferentes das da fonte do app.
 
@@ -41,9 +45,11 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
+- F01 — Testes de integração offline (calendário, catálogo e fila de conclusões). Pronta; detalhes em "Próxima etapa preparada". Sem decisão pendente além do item (l) de "Para o Wanderson", que tem padrão proposto.
 
 ## Bloqueadas (esperando decisão do Wanderson)
-- A06 — Conferência visual de A04/A05: precisa de conta de teste autorizada ou captura feita pelo Wanderson (ver "Próxima etapa preparada"). Bloqueada em 2026-12-08 13:00 UTC.
+- A06 — Conferência visual de A04/A05 (bloqueada em 2026-12-08 13:00 UTC). Motivos: o app abre na tela de login e Hoje, Progresso e Calendário só aparecem com conta autenticada, e a rotina não cria conta; a captura por teste de widget usa a fonte de fallback do Flutter, que não mostra tamanho de texto nem cor de forma útil. Para destravar, escolha uma opção: (1) você abre o app web ou no celular com conta e tira as capturas em 1,0x e 2,0x; (2) você autoriza uma conta de teste local no banco de desenvolvimento para a rotina rodar o build web com Playwright; (3) aceita a checagem com a fonte de fallback, que só mede largura e corte de texto.
+- F02 — Textos visíveis com problema (item (j) de "Para o Wanderson"): "Devocional marcado como concluído" nos dias não concluídos e cabeçalho fixo "Setembro de 2026" no calendário. Precisa da sua aprovação do texto e de dizer se a rotina corrige.
 - C01-L17 em diante — Reflexões do Domingo de Ramos, Semana Santa e Tríduo (21/03/2027 em diante): falta o tom confirmado pelo Wanderson ("Para o Wanderson", item (a)). Bloqueada em 2026-12-04 (UTC).
 - A02 applicationId e novo app Firebase — D01 (nome final) e D06 (domínio).
 - gen_site real (privacidade/exclusão de conta) — D06.
@@ -52,6 +58,7 @@ Para o Wanderson:
 - Cores de contraste (A03) — decisão de cor do Wanderson, item (g) de "Para o Wanderson".
 
 ## Histórico
+- **Rodada 2026-12-09 (UTC) — fila vazia, F01 registrada** (sem código, sem teste). A06 segue bloqueada; a marcação "em andamento" antiga expirou e foi retirada. Checagem de histórico: `origin/main` já é ancestral de `rotina/semente`, então não houve merge; o primeiro fetch raso só parecia dizer o contrário. Commits: marcador de início `069f0d0`, depois o fechamento desta rodada. Push feito. Limite: `add_repo` não estava disponível nesta sessão; o push funcionou com o acesso já configurado no clone.
 - **A05 — Leitura por tela (rótulos semânticos)** — concluída 2026-12-07 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `328c823`).
   - Arquivos: `mobile/lib/src/features/home/hero_card.dart` (botão de favorito com `tooltip`: "Adicionar aos favoritos" ou "Remover dos favoritos"); `progress_calendar_card.dart` (cada dia vira um nó com "Dia N, concluído" ou "não concluído", e ", hoje" no dia atual; antes o estado era só cor); `progress_badges_widget.dart` (emblema com nó próprio: "Marco de N dias, conquistado" ou "bloqueado"); `progress_history_list_item.dart` (ícone de status com `semanticLabel`); `liturgical_calendar_tab.dart` (rótulo da célula com favorito, anotação e hoje; número do dia fora da leitura, para não ser anunciado duas vezes); `mobile/test/support/telas_de_teste.dart` (novo: fixtures e helpers das três telas, tirados de `escala_texto_test.dart`); `mobile/test/escala_texto_test.dart` (passou a usar esse suporte, mesmos 10 testes); `mobile/test/leitura_tela_test.dart` (novo, 11 testes, incluindo uma guarda que precisa acusar um botão sem nome); `docs/release-checklist.md` (item de acessibilidade atualizado).
   - Achados: `find.bySemanticsLabel` não encontrou os rótulos nesta versão do Flutter (3.41.9), então o teste percorre a árvore a partir do `Scaffold`. A primeira versão da guarda lia um nó raiz nulo e passava sem olhar nada; por isso ela ganhou teste próprio. Itens de lista e grade só entram na árvore enquanto estão na tela, então a leitura rola a tela aos poucos e acumula os rótulos. Nó com `Semantics` sem `excludeSemantics` funde o texto dos filhos no rótulo (o número "6" entrou em "Dia 6, … 6"), por isso o número do calendário saiu da leitura.
