@@ -11,13 +11,13 @@ Legenda: `[x]` concluído · `[-]` em andamento · `[ ]` pendente · `[!]` depen
 - [x] Espaço local para homilia e anotação pessoal no leitor.
 - [x] Cache local para conteúdo, progresso e constância.
 - [x] Fluxo de leitura concluída offline com tentativa de sincronização posterior.
+- [x] Preservar registros de leitura offline até a sincronização, mesmo depois da virada do dia (testes em `mobile/test/sincronizacao_offline_integracao_test.dart` e `mobile/test/ciclo_offline_completo_test.dart`; sem teste em aparelho).
+- [x] Testes de integração para calendário, catálogo e sincronização offline (`mobile/test/sincronizacao_offline_integracao_test.dart`; comparam os dados das duas telas, sem teste de widget).
 
 ## Em andamento
 
 - [-] Integrar Calendário Litúrgico e biblioteca de Orações à versão principal.
 - [-] Usar o catálogo de setembro como fonte única também para o Calendário.
-- [-] Preservar registros de leitura offline até a sincronização, mesmo depois da virada do dia.
-- [-] Adicionar testes de integração para calendário, catálogo e sincronização offline.
 
 ## Pendente para o produto ficar pronto
 

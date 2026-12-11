@@ -4,21 +4,22 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: F03 (ciclo offline completo), iniciada 2026-12-11 12:51 UTC.
-- Última execução: 2026-12-10 (UTC) — F01 concluída: sete testes novos de fila offline e de concordância entre Hoje e Calendário (`mobile/test/sincronizacao_offline_integracao_test.dart`), sem mudança de código de produção. A06 segue bloqueada (ver "Bloqueadas"). Anterior: 2026-12-09 (UTC) — fila vazia; F01 foi preparada e registrada na fila.
+- Em andamento: nenhuma.
+- Última execução: 2026-12-11 (UTC) — F03 concluída: três testes novos de conclusão offline (`mobile/test/ciclo_offline_completo_test.dart`), sem mudança de código de produção. Anterior: 2026-12-10 (UTC) — F01 concluída: sete testes novos de fila offline e de concordância entre Hoje e Calendário (`mobile/test/sincronizacao_offline_integracao_test.dart`), sem mudança de código de produção. A06 segue bloqueada (ver "Bloqueadas"). Anterior: 2026-12-09 (UTC) — fila vazia; F01 foi preparada e registrada na fila.
 - Última execução: 2026-12-07 (UTC) — A05 concluída: rótulos para leitor de tela nas telas Hoje, Progresso e Calendário (favorito, dias concluídos, emblemas, histórico e células do calendário), com `mobile/test/leitura_tela_test.dart`; nenhum texto visível nem cor mudou. Anterior: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Testes (F03): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 104 passou (101 + 3 novos), Flutter 3.41.9, mesmo do CI. Verificado com mutação temporária: sem a gravação na fila no caminho offline, os testes 1 e 2 falham.
 - Testes (A05): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 94 passou (73 antigos + 10 de `escala_texto_test.dart` + 11 novos de `leitura_tela_test.dart`), Flutter 3.41.9. Não houve teste com TalkBack ou VoiceOver: só a árvore de semântica do Flutter.
 - Testes (A04): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 83 passou (73 antigos + 10 novos de `escala_texto_test.dart`), Flutter 3.41.9.
 - Testes (A03): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 73 passou (Flutter 3.41.9, mesmo do CI).
 - Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**F03 — Ciclo offline completo: concluir sem rede grava a data local e a sincronização envia essa data. Pronta para a próxima execução.**
-- Origem: lacuna deixada pela F01. Os testes da F01 cobrem a sincronização da fila (`syncPendingCompletions`), mas não a gravação: quando a conclusão falha sem rede, `completeTodayDevotional` → `_offlineCompletionFallback` (`mobile/lib/src/services/api_client.dart`, a partir de ~linha 360) deve gravar a data local de hoje em `pending_completions_<dono>`.
-- Escopo: só `mobile/test/`, com `flutter_test` e `MockClient`, como na F01. Caso 1: sem rede (`SocketException`), a conclusão devolve o resultado offline e a fila passa a ter a data local de hoje. Caso 2: com a rede de volta, `syncPendingCompletions` envia essa mesma data e esvazia a fila. Caso 3: duas conclusões offline no mesmo dia não duplicam a data.
-- `LocalDbService` sem `init()` devolve `null` no cache e não grava (`_db == null`), então o teste não precisa de sqflite. Se algum passo exigir sqflite, parar e registrar em "Bloqueadas" em vez de mudar produção.
-- Se um teste revelar bug de código de produção: não corrigir na mesma rodada; registrar em "Bloqueadas" ou na fila como etapa própria.
-- Aceite: testes novos passam; `flutter analyze` sem issues; `flutter test` passa com mais de 101 testes; `pytest` passa com 43; nenhum arquivo de produção muda.
+**F04 — Sincronização da fila ao abrir o Hoje. Pronta para a próxima execução.**
+- Origem: a F01 e a F03 cobriram a fila (gravar e enviar), mas não o gatilho. Em `mobile/lib/src/services/api_client.dart`, `getTodayDevotional` chama `unawaited(syncPendingCompletions())` depois de uma resposta com rede (~linha 191), e nenhum teste confirma isso.
+- Escopo: só `mobile/test/`, com `flutter_test` e `MockClient`, como na F01 e na F03. Caso 1: com uma data pendente na fila, `getTodayDevotional()` com rede devolve o card e, logo depois, envia essa data e esvazia a fila. Caso 2: se o envio falhar com 503, o card de Hoje continua sendo devolvido e a data continua na fila. Caso 3: sem rede, `getTodayDevotional` não tenta enviar a fila (nenhuma chamada a `/devotional/complete`).
+- O envio roda sem `await`: o teste espera a fila mudar em um laço curto (até ~1 s), sem `sleep` fixo.
+- Se um teste mostrar que o gatilho não existe ou se comporta de outro jeito: não corrigir produção nesta rodada; registrar em "Bloqueadas" e na fila como etapa própria.
+- Aceite: testes novos passam; `flutter analyze` sem issues; `flutter test` passa com mais de 104; `pytest` passa com 43; nenhum arquivo de produção muda.
 - Depende de decisão sua: nenhuma.
 
 **A06 — Conferência visual de A04 e A05. Bloqueada** (ver "Bloqueadas" para os motivos e as opções de destravamento).
@@ -44,7 +45,7 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-- **F03 — Ciclo offline completo (concluir sem rede → sincronizar).** Pronta; detalhes em "Próxima etapa preparada". Sem decisão pendente.
+- **F04 — Sincronização da fila ao abrir o Hoje.** Pronta; detalhes em "Próxima etapa preparada". Sem decisão pendente.
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - A06 — Conferência visual de A04/A05 (bloqueada em 2026-12-08 13:00 UTC). Motivos: o app abre na tela de login e Hoje, Progresso e Calendário só aparecem com conta autenticada, e a rotina não cria conta; a captura por teste de widget usa a fonte de fallback do Flutter, que não mostra tamanho de texto nem cor de forma útil. Para destravar, escolha uma opção: (1) você abre o app web ou no celular com conta e tira as capturas em 1,0x e 2,0x; (2) você autoriza uma conta de teste local no banco de desenvolvimento para a rotina rodar o build web com Playwright; (3) aceita a checagem com a fonte de fallback, que só mede largura e corte de texto.
@@ -57,6 +58,14 @@ Para o Wanderson:
 - Cores de contraste (A03) — decisão de cor do Wanderson, item (g) de "Para o Wanderson".
 
 ## Histórico
+- **F03 — Ciclo offline completo (concluir sem rede → sincronizar)** — concluída 2026-12-11 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `05e2f8c`).
+  - Arquivos: `mobile/test/ciclo_offline_completo_test.dart` (novo, 3 testes); `docs/release-checklist.md` (dois itens de sincronização offline passaram a concluídos, com a ressalva de que não há teste de widget nem em aparelho). Nenhum arquivo de produção mudou.
+  - Cobertura: (1) concluir sem rede devolve o resultado offline ("Offline, mas garantido!") e grava a data local de hoje em `pending_completions_anonymous`; (2) com a rede de volta, `syncPendingCompletions` envia essa mesma data e esvazia a fila, e a conclusão sem rede não envia nada na hora; (3) duas conclusões offline no mesmo dia gravam uma data só e enviam uma vez.
+  - Verificação: mutação temporária (sem a gravação `_addPendingDate` no caminho offline) fez os testes 1 e 2 falharem; `api_client.dart` foi restaurado com `git checkout` antes do commit.
+  - Testes: `flutter test` 104 passou (101 + 3), `flutter analyze` sem issues, `pytest` 43 passou; Flutter 3.41.9, mesmo do CI.
+  - Limites: a data vem do relógio (`DateTime.now()`), então o teste pode ficar instável só se rodar na virada exata da meia-noite (janela de milissegundos); não há teste de widget da tela Hoje; sqflite não foi necessário.
+  - Ambiente: `add_repo` não estava disponível nesta sessão; a branch já existia e o push direto funcionou. O clone raso foi completado com `git fetch --unshallow`; `main` já era ancestral da branch (0 commits faltando). O Flutter 3.41.9 foi extraído em `scratchpad` (fora do repo) e liberei esse caminho em `safe.directory` do git global. `mobile/lib/firebase_options.dart` foi copiado do `.example` só para rodar os testes; está no `.gitignore` e não foi commitado.
+  - Pendências: nada manual para o Wanderson.
 - **F01 — Testes de integração offline** — concluída 2026-12-10 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `3388e2c`).
   - Arquivos: `mobile/test/sincronizacao_offline_integracao_test.dart` (novo, 7 testes). Nenhum arquivo de produção mudou.
   - Cobertura: (1) virada do dia: a data guardada `2026-12-09` é enviada como `completed_date` mesmo com a sincronização no dia seguinte; (2) vários dias sem rede: 4 datas, 503 no meio → para, mantém as 2 restantes, e a sincronização seguinte envia só elas; (3) 401 mantém a fila; (4) 400 descarta só aquela data e segue; (5) Hoje (resposta sem Evangelho, preenchido do catálogo) e Calendário (API fora do ar, catálogo empacotado) dão a mesma referência e o mesmo título nos 30 dias de setembro/2026; (6) com o calendário publicado pela API, Hoje e Calendário batem no mesmo dia.
