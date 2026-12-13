@@ -4,9 +4,10 @@ Controle da tarefa agendada que roda de hora em hora: cada execução faz **uma*
 marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/semente`.
 
 ## Estado
-- Em andamento: F05 (marcos e streak, testes), iniciada 2026-12-13 12:52Z UTC.
-- Última execução: 2026-12-12 (UTC) — F04 concluída: três testes novos do gatilho da fila ao abrir o Hoje (`mobile/test/sincronizacao_ao_abrir_hoje_test.dart`), sem mudança de código de produção. Anterior: 2026-12-11 (UTC) — F03 concluída: três testes novos de conclusão offline (`mobile/test/ciclo_offline_completo_test.dart`), sem mudança de código de produção. Anterior: 2026-12-10 (UTC) — F01 concluída: sete testes novos de fila offline e de concordância entre Hoje e Calendário (`mobile/test/sincronizacao_offline_integracao_test.dart`), sem mudança de código de produção. A06 segue bloqueada (ver "Bloqueadas"). Anterior: 2026-12-09 (UTC) — fila vazia; F01 foi preparada e registrada na fila.
+- Em andamento: nenhuma.
+- Última execução: 2026-12-13 (UTC) — F05 concluída: testes de marcos e streak em `tests/test_streak_marcos.py` (18 casos), sem mudança de código de produção. Anterior: 2026-12-12 (UTC) — F04 concluída: três testes novos do gatilho da fila ao abrir o Hoje (`mobile/test/sincronizacao_ao_abrir_hoje_test.dart`), sem mudança de código de produção. Anterior: 2026-12-11 (UTC) — F03 concluída: três testes novos de conclusão offline (`mobile/test/ciclo_offline_completo_test.dart`), sem mudança de código de produção. Anterior: 2026-12-10 (UTC) — F01 concluída: sete testes novos de fila offline e de concordância entre Hoje e Calendário (`mobile/test/sincronizacao_offline_integracao_test.dart`), sem mudança de código de produção. A06 segue bloqueada (ver "Bloqueadas"). Anterior: 2026-12-09 (UTC) — fila vazia; F01 foi preparada e registrada na fila.
 - Última execução: 2026-12-07 (UTC) — A05 concluída: rótulos para leitor de tela nas telas Hoje, Progresso e Calendário (favorito, dias concluídos, emblemas, histórico e células do calendário), com `mobile/test/leitura_tela_test.dart`; nenhum texto visível nem cor mudou. Anterior: 2026-12-06 (UTC) — A04 concluída: escala de texto (1,0x, 1,5x e 2,0x) testada nas telas Hoje, Progresso e Calendário; o que estourava foi corrigido só com layout (cores e textos não mudaram). Anterior: 2026-12-05 (UTC) — A03 concluída: contraste auditado em `docs/acessibilidade-contraste.md`, com teste novo (`mobile/test/acessibilidade_contraste_test.dart`) e nenhuma cor alterada. Anterior: 2026-12-04 (UTC) — S01 concluída: `mobile/android/app/build.gradle.kts` lê `mobile/android/key.properties` (ignorado pelo git) e cria o signingConfig `release`; sem o arquivo, continua com a chave debug (uso local). Nenhum segredo no repo; applicationId e namespace não mudaram (dependem de D01/A02). C01-L17 foi para "Bloqueadas" (falta o tom do Wanderson).
+- Testes (F05): `pytest` 61 passou (43 + 18 novos); `flutter analyze` sem issues; `flutter test` 107 passou (sem mudança no mobile), Flutter 3.41.9. Mutação temporária (sem o retorno antecipado do mesmo dia em `update_streak`) fez `test_second_completion_on_the_same_day_does_not_raise_streak` falhar; `streak_service.py` restaurado com `git checkout`.
 - Testes (F03): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 104 passou (101 + 3 novos), Flutter 3.41.9, mesmo do CI. Verificado com mutação temporária: sem a gravação na fila no caminho offline, os testes 1 e 2 falham.
 - Testes (F04): `flutter test` 107 passou (104 + 3 novos), `flutter analyze` sem issues, `pytest` 43 passou; Flutter 3.41.9. Mutação temporária (sem `syncPendingCompletions()` em `getTodayDevotional`): os casos 1 e 2 falharam; `api_client.dart` restaurado com `git checkout`.
 - Testes (A05): `pytest` 43 passou; `flutter analyze` sem issues; `flutter test` 94 passou (73 antigos + 10 de `escala_texto_test.dart` + 11 novos de `leitura_tela_test.dart`), Flutter 3.41.9. Não houve teste com TalkBack ou VoiceOver: só a árvore de semântica do Flutter.
@@ -15,12 +16,12 @@ marca como concluída e deixa a próxima preparada. Branch de trabalho: `rotina/
 - Testes (S01): `flutter test` 71 passou na época. O Gradle não foi executado (sem Android SDK neste ambiente): o `build.gradle.kts` não foi compilado nem gerou AAB.
 
 ## Próxima etapa preparada
-**F05 — Marcos e streak no backend (testes). Pronta para a próxima execução.**
-- Origem: `app/services/streak_service.py` define os marcos em `milestone_days = (3, 7, 14, 30, 60, 100)`, e `_to_schema` usa o maior marco atingido por `longest_streak`. Em `tests/test_session_and_streak.py` há só dois testes de streak (zerada, linha 101; mantida, linha 115). Nenhum olha os marcos nem a conclusão repetida no mesmo dia.
-- Escopo: só `tests/`. Caso 1: `latest_milestone` para `longest_streak` de 2, 3, 6, 7, 13, 14, 29, 30, 60 e 100, incluindo o limite exato de cada marco. Caso 2: uma segunda conclusão no mesmo dia não aumenta a streak. Caso 3: depois de um dia faltando, a streak atual recomeça e o `longest_streak` mantém o maior valor (confirmar no código de `update_streak` e `recalculate_streak` antes de fixar a expectativa).
+**F06 — Testes de marcos nas três camadas (devocional, notificação, streak). Pronta para a próxima execução.**
+- Origem: `milestone_days = (3, 7, 14, 30, 60, 100)` está repetido em `app/services/streak_service.py`, `app/services/devotional_service.py` e `app/services/notification_service.py`. Nenhum teste trava que as três listas são iguais; se uma mudar sozinha, o card Hoje, a notificação e o `/streak` passam a contar marcos diferentes.
+- Escopo: só `tests/`. Caso 1: as três listas `milestone_days` são iguais. Caso 2: `GET /devotional/today` com o devocional de hoje já concluído e sequência de 3 dias mostra tom "milestone" e `milestone_hit` 3 (confirmar em `_build_guidance` antes de fixar a expectativa). Caso 3: a mensagem de véspera (`_build_message` em `notification_service.py`) com sequência de 6 dias avisa que falta só hoje para o marco 7.
 - Se um teste mostrar comportamento diferente do esperado: não corrigir `app/` nesta rodada; registrar em "Bloqueadas" e na fila como etapa própria.
-- Aceite: `pytest` passa com mais de 43; `flutter test` e `flutter analyze` continuam verdes; nenhum arquivo de `app/` ou `mobile/lib/` muda.
-- Depende de decisão sua: nenhuma.
+- Aceite: `pytest` passa com mais de 61; `flutter test` e `flutter analyze` continuam verdes; nenhum arquivo de `app/` ou `mobile/lib/` muda.
+- Depende de decisão sua: nenhuma (o item (m) é só informativo).
 
 **A06 — Conferência visual de A04 e A05. Bloqueada** (ver "Bloqueadas" para os motivos e as opções de destravamento).
 
@@ -37,6 +38,7 @@ Para o Wanderson:
 (l) F01 (testes offline): feita com o padrão proposto, só `flutter_test`, sem dependência nova. Se preferir `integration_test`, diga e a rotina migra os testes.
 (k) Leitura por tela (A05) não tem teste com TalkBack (Android) ou VoiceOver (iOS) em aparelho real. Isso só você pode fazer; o item de leitura por tela do checklist fica aberto até lá.
 (h) Escala de texto (A04): conferir no celular ou no web com o texto do sistema grande as telas Hoje, Progresso e Calendário. Mudanças de layout, sem cor nem texto: no calendário, a célula ficou mais alta com texto grande e os ícones (leitura, favorito, anotação) encolhem quando não cabem; os emblemas de progresso agora têm altura pelo conteúdo, então no tamanho padrão podem parecer um pouco diferentes. A captura visual não foi feita, e o teste usa a fonte de teste do Flutter, que tem alturas de linha diferentes das da fonte do app.
+(m) Os marcos (3, 7, 14, 30, 60 e 100 dias) estão repetidos em três arquivos de `app/`. A F06 só cria testes que travam a igualdade. Juntar em uma constante única mexe em `app/` e fica para uma etapa própria, se você quiser.
 
 ## Regras rápidas
 - Uma etapa por execução. Etapa "em andamento" há menos de 50 min = outra execução trabalhando: não fazer nada.
@@ -45,7 +47,7 @@ Para o Wanderson:
 - `pytest` e `flutter analyze` + `flutter test` (mobile/) passando antes de cada commit.
 
 ## Fila (em ordem)
-- **F05 — Marcos e streak no backend (testes).** Pronta; detalhes em "Próxima etapa preparada". Sem decisão pendente.
+- **F06 — Testes de marcos nas três camadas (devocional, notificação, streak).** Pronta; detalhes em "Próxima etapa preparada". Sem decisão pendente.
 
 ## Bloqueadas (esperando decisão do Wanderson)
 - A06 — Conferência visual de A04/A05 (bloqueada em 2026-12-08 13:00 UTC). Motivos: o app abre na tela de login e Hoje, Progresso e Calendário só aparecem com conta autenticada, e a rotina não cria conta; a captura por teste de widget usa a fonte de fallback do Flutter, que não mostra tamanho de texto nem cor de forma útil. Para destravar, escolha uma opção: (1) você abre o app web ou no celular com conta e tira as capturas em 1,0x e 2,0x; (2) você autoriza uma conta de teste local no banco de desenvolvimento para a rotina rodar o build web com Playwright; (3) aceita a checagem com a fonte de fallback, que só mede largura e corte de texto.
@@ -58,6 +60,11 @@ Para o Wanderson:
 - Cores de contraste (A03) — decisão de cor do Wanderson, item (g) de "Para o Wanderson".
 
 ## Histórico
+- **F05 — Marcos e streak no backend (testes)** — concluída 2026-12-13 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `6cb7890`).
+  - Arquivos: `tests/test_streak_marcos.py` (novo, 18 casos). Nenhum arquivo de produção mudou. Commit do teste: `f8e9b95`.
+  - Cobertura: (1) `latest_milestone` para `longest_streak` de 0, 1, 2, 3, 6, 7, 13, 14, 29, 30, 59, 60, 99, 100 e 150; (2) segunda conclusão no mesmo dia não aumenta a sequência e a do dia seguinte sobe para 2; (3) dia perdido: a leitura mostra 3 no próprio dia perdido e 0 depois, o recorde 3 e o marco 3 são mantidos, e retomar dá 1 e depois 2.
+  - Verificação: `pytest` 61 passou (43 + 18). Mutação temporária fez o caso 2 falhar; `streak_service.py` restaurado com `git checkout`. `flutter analyze` sem issues; `flutter test` 107 passou. Flutter 3.41.9, o mesmo do CI.
+  - Pendências: nenhuma de decisão sua.
 - **F04 — Sincronizar a fila ao abrir o Hoje** — concluída 2026-12-12 (UTC). A marcação "em andamento" foi enviada antes do trabalho (commit `63f1270`).
   - Arquivos: `mobile/test/sincronizacao_ao_abrir_hoje_test.dart` (novo, 3 testes). Nenhum arquivo de produção mudou.
   - Cobertura: (1) com rede, `getTodayDevotional` devolve o card e a data pendente `2026-12-11` é enviada logo em seguida e a fila esvazia (espera em laço de até 1 s, sem sleep fixo); (2) envio com 503: o card continua na tela e a data segue na fila; (3) sem rede: nenhuma chamada a `/devotional/complete` e a fila fica como estava.
